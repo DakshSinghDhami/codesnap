@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f59e0b'/><text x='16' y='24' font-size='22' text-anchor='middle' fill='white' font-family='monospace'>&lt;/&gt;</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeSnap — Beautiful Code Screenshots</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="logo">📸 CodeSnap</span>
+          <span class="logo-badge">v1.0</span>
+        </div>
+        <div class="topbar-center">
+          <span class="tagline">Beautiful code screenshots, in seconds</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-primary" id="exportBtn">Export PNG</button>
+        </div>
+      </header>
+
+      <!-- Main Layout -->
+      <div class="workspace">
+        <!-- Controls Panel (Left) -->
+        <aside class="controls-panel" id="controlsPanel">
+          <!-- Language -->
+          <div class="control-group">
+            <label class="control-label">Language</label>
+            <select id="languageSelect">
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="jsx">JSX</option>
+              <option value="tsx">TSX</option>
+              <option value="json">JSON</option>
+              <option value="bash">Bash</option>
+              <option value="sql">SQL</option>
+              <option value="rust">Rust</option>
+              <option value="go">Go</option>
+              <option value="java">Java</option>
+              <option value="cpp">C++</option>
+              <option value="ruby">Ruby</option>
+              <option value="php">PHP</option>
+            </select>
+          </div>
+
+          <!-- Theme -->
+          <div class="control-group">
+            <label class="control-label">Theme</label>
+            <select id="themeSelect">
+              <option value="dracula">Dracula</option>
+              <option value="monokai">Monokai</option>
+              <option value="github-dark">GitHub Dark</option>
+              <option value="one-dark">One Dark</option>
+              <option value="nord">Nord</option>
+            </select>
+          </div>
+
+          <!-- Background -->
+          <div class="control-group">
+            <label class="control-label">Background</label>
+            <div class="bg-type-row">
+              <select id="bgTypeSelect">
+                <option value="gradient">Gradient</option>
+                <option value="solid">Solid</option>
+                <option value="carbon">Carbon</option>
+              </select>
+            </div>
+            <div class="bg-options" id="bgOptions">
+              <div class="bg-gradient-row" id="gradientRow">
+                <input type="color" id="bgColor1" value="#0f0c29" />
+                <span class="gradient-arrow">→</span>
+                <input type="color" id="bgColor2" value="#302b63" />
+                <span class="gradient-arrow">→</span>
+                <input type="color" id="bgColor3" value="#24243e" />
+              </div>
+              <div class="bg-solid-row" id="solidRow" style="display:none">
+                <input type="color" id="bgSolid" value="#1a1a2e" />
+              </div>
+              <div class="bg-carbon-row" id="carbonRow" style="display:none">
+                <div class="carbon-preview" id="carbonPreview" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+                  <span class="carbon-label">Carbon-style</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Window Controls -->
+          <div class="control-group">
+            <label class="control-label">Window Chrome</label>
+            <div class="toggle-row">
+              <label class="toggle">
+                <input type="checkbox" id="windowControlsToggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+              <span class="toggle-text">Show traffic lights</span>
+            </div>
+          </div>
+
+          <!-- Font Size -->
+          <div class="control-group">
+            <label class="control-label">Font Size</label>
+            <div class="range-row">
+              <input type="range" id="fontSizeRange" min="10" max="28" value="16" step="1" />
+              <span class="range-value" id="fontSizeVal">16px</span>
+            </div>
+          </div>
+
+          <!-- Line Numbers -->
+          <div class="control-group">
+            <label class="control-label">Line Numbers</label>
+            <div class="toggle-row">
+              <label class="toggle">
+                <input type="checkbox" id="lineNumbersToggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+              <span class="toggle-text">Show numbers</span>
+            </div>
+          </div>
+
+          <!-- Padding -->
+          <div class="control-group">
+            <label class="control-label">Padding</label>
+            <div class="range-row">
+              <input type="range" id="paddingRange" min="16" max="80" value="40" step="4" />
+              <span class="range-value" id="paddingVal">40px</span>
+            </div>
+          </div>
+
+          <!-- Corner Radius -->
+          <div class="control-group">
+            <label class="control-label">Corner Radius</label>
+            <div class="range-row">
+              <input type="range" id="radiusRange" min="0" max="32" value="12" step="1" />
+              <span class="range-value" id="radiusVal">12px</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Preview Area (Center) -->
+        <main class="preview-area" id="previewArea">
+          <!-- The code input editor (bottom half) -->
+          <div class="editor-section">
+            <div class="editor-header">
+              <span class="editor-header-title">Code</span>
+              <span class="editor-header-hint">Paste your code below</span>
+            </div>
+            <textarea id="codeInput" class="code-input" spellcheck="false" placeholder="Paste your code here...">function fibonacci(n: number): number {
+  if (n <= 1) return n;
+  return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+const result = fibonacci(10);
+console.log(`F(10) = ${result}`);
+
+// Memoized version
+function fibMemo(n: number, memo: Map<number, number> = new Map()): number {
+  if (n <= 1) return n;
+  if (memo.has(n)) return memo.get(n)!;
+  memo.set(n, fibMemo(n - 1, memo) + fibMemo(n - 2, memo));
+  return memo.get(n)!;
+}
+
+console.log(fibMemo(50));</textarea>
+          </div>
+
+          <!-- Preview (top half) -->
+          <div class="preview-section">
+            <div class="editor-header">
+              <span class="editor-header-title">Preview</span>
+              <span class="editor-header-hint">Live rendered output</span>
+            </div>
+            <div class="preview-wrapper" id="previewWrapper">
+              <div class="screenshot-frame" id="screenshotFrame">
+                <div class="window-chrome" id="windowChrome">
+                  <div class="traffic-lights">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                  </div>
+                  <div class="window-title" id="windowTitle">untitled.ts — CodeSnap</div>
+                  <div class="window-actions">
+                    <span class="action-dummy">—</span>
+                    <span class="action-dummy">□</span>
+                    <span class="action-dummy">✕</span>
+                  </div>
+                </div>
+                <div class="code-display" id="codeDisplay">
+                  <pre><code id="highlightedCode"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
